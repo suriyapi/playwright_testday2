@@ -1,19 +1,26 @@
-// @ts-check
-import { test, expect } from '@playwright/test';
+const { test, expect } = require("@playwright/test");
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
-
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+test("My first test", async ({page}) => {
+  expect(12).toBe(12);
 });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test.skip("My second test", async ({page}) => {
+  expect(100).toBe(101);
+});
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+test("My third test", async ({page}) => {
+  expect(2.2).toBe(2.2);
+});
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+test("My fourth test", async ({page}) => {
+  expect("Suriya Pinitkan").toContain("Suriya");
+  expect(true).toBeTruthy();
+});
+
+test("My fifth test", async ({page}) => {
+  expect(false).toBeFalsy();
+});
+
+test("My sixth test", async ({page}) => {
+  expect("Suriya Pinitkan".includes("Pinitkan")).toBeTruthy();
 });
